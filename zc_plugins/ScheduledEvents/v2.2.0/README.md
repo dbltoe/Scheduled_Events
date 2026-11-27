@@ -104,6 +104,13 @@ The page's own `NOTIFY_HEADER_START_EVENTS` and `NOTIFY_HEADER_END_EVENTS` are u
 
 Source, issues and releases are on GitHub (https://github.com/dbltoe/Scheduled_Events). Questions and problem reports go to the Zen Cart forum support thread (https://www.zen-cart.com/threads/107224), which is also linked from the plugin's Plugin Manager panel.
 
+## Donations
+
+This plugin is free. If it has saved you time or money, a donation is always welcome.
+
+- Donate to JEANDRET, who maintains this plugin: https://myzencartzone.com/index.php?main_page=page&id=215
+- Donate to Zen Cart, the free, open-source software this plugin runs on: https://www.zen-cart.com/donate
+
 ## Changelog
 
 See `changelog.txt`. Version 2.2.0 keeps one look in the plugin's own areas on any template and adds the Link Color, Link Hover Color and Label Color settings. Version 2.1.1 stops the admin page loading its stylesheet twice, where the second copy could be a stale one from the browser's cache. Version 2.1.0 adds Zen Cart 1.5.8 and PHP 7.4 support, makes the Events sidebox work on every template, and keeps text such as "Smith & Sons" as typed.
