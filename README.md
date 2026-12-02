@@ -1,6 +1,6 @@
 # Scheduled Events
 
-Version 2.2.0 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)
+Version 2.2.0 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 Upcoming shows, fairs, expos and appearances on their own storefront page, managed from the admin.
 
