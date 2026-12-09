@@ -1,3 +1,10 @@
+Unreleased
+
+In Admin > Extras > Scheduled Events, the list now keeps your Sort By choice and Show All after you save, delete or cancel. It used to go back to Start Date (Newest First) and Show Active Only every time.
+
+Nothing changes on the storefront or in the settings.
+
+
 v2.2.0
 
 2026-11-20. The plugin now keeps one look in its own areas, the events page and the Events sidebox, whatever the template or a site stylesheet adds. Every link in an event's lines (Booth Location, Event Information, Get Directions) keeps the same weight, size and underline at rest and on hover, so no link changes width or looks different from the others, and the labels stay bold. In the Events sidebox, the heading and the event names keep their bold on hover, and the names get no hover shadow (on a narrow column a template's 1px hover shadow made them look as if they jumped). These hold even against a site rule marked !important, such as a:hover {font-weight: normal !important}.
