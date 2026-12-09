@@ -104,13 +104,18 @@ $eventzSortOptions = [
 $eventzSelectedSort = isset($_GET['sort']) && isset($eventzSortOptions[$_GET['sort']]) ? $_GET['sort'] : 'startDate_desc';
 $eventzShowAll = isset($_GET['showAll']) && $_GET['showAll'] === '1';
 
+// The list's Sort By and Show All choices ride along on every link, form and
+// redirect, so saving, deleting or cancelling returns to the same view.
+$eventzListParams = ltrim(($eventzSelectedSort !== 'startDate_desc' ? 'sort=' . $eventzSelectedSort : '') . ($eventzShowAll ? '&showAll=1' : ''), '&');
+$eventzListParamsMore = $eventzListParams !== '' ? '&' . $eventzListParams : '';
+
 // Changes come only from this page's own forms, which always POST. Zen Cart
 // checks the form's security token only on a POST, so an add, change or
 // delete arriving any other way (a link, an image tag) is refused.
 $eventzEditing = null;
 $eventzIsPost = isset($_SERVER['REQUEST_METHOD']) && strtoupper($_SERVER['REQUEST_METHOD']) === 'POST';
 if (in_array($action, ['insert', 'update', 'deleteconfirm'], true) && !$eventzIsPost) {
-    zen_redirect(zen_href_link(FILENAME_EVENTZ));
+    zen_redirect(zen_href_link(FILENAME_EVENTZ, $eventzListParams));
 }
 
 switch ($action) {
@@ -165,7 +170,7 @@ switch ($action) {
             $eventzExists = $id > 0 ? $db->Execute("SELECT id FROM " . TABLE_EVENTZ . " WHERE id = " . (int)$id) : null;
             if ($eventzExists === null || $eventzExists->EOF) {
                 $messageStack->add_session(ERROR_EVENTZ_NOT_FOUND, 'error');
-                zen_redirect(zen_href_link(FILENAME_EVENTZ));
+                zen_redirect(zen_href_link(FILENAME_EVENTZ, $eventzListParams));
             }
         }
 
@@ -212,7 +217,7 @@ switch ($action) {
         // (read from $_POST) against this id.
         $zco_notifier->notify('NOTIFY_EVENTZ_ADMIN_EVENT_SAVED', ['action' => $action, 'id' => $eventzSavedId, 'data' => $sqlData]);
 
-        zen_redirect(zen_href_link(FILENAME_EVENTZ));
+        zen_redirect(zen_href_link(FILENAME_EVENTZ, $eventzListParams));
         break;
 
     case 'deleteconfirm':
@@ -220,7 +225,7 @@ switch ($action) {
         // Add-on point: remove the add-on's own rows for this event.
         $zco_notifier->notify('NOTIFY_EVENTZ_ADMIN_EVENT_DELETED', ['id' => (int)$id]);
         $messageStack->add_session(SUCCESS_EVENTZ_DELETED, 'success');
-        zen_redirect(zen_href_link(FILENAME_EVENTZ));
+        zen_redirect(zen_href_link(FILENAME_EVENTZ, $eventzListParams));
         break;
 
     default:
@@ -236,7 +241,7 @@ if ($eventzEditing === null && ($action === 'edit' || $action === 'delete') && $
         }
     } else {
         $messageStack->add_session(ERROR_EVENTZ_NOT_FOUND, 'error');
-        zen_redirect(zen_href_link(FILENAME_EVENTZ));
+        zen_redirect(zen_href_link(FILENAME_EVENTZ, $eventzListParams));
     }
 }
 
@@ -273,7 +278,7 @@ if ($action === 'new') {
 
   <p class="eventzRequiredNotice">* <?php echo TEXT_EVENTZ_REQUIRED_INFORMATION; ?></p>
 
-  <?php echo zen_draw_form('eventz', FILENAME_EVENTZ, 'action=' . ($action === 'new' ? 'insert' : 'update') . (!empty($eventzEditing['id']) ? '&id=' . (int)$eventzEditing['id'] : ''), 'post', 'class="form-horizontal" enctype="multipart/form-data"'); ?>
+  <?php echo zen_draw_form('eventz', FILENAME_EVENTZ, 'action=' . ($action === 'new' ? 'insert' : 'update') . (!empty($eventzEditing['id']) ? '&id=' . (int)$eventzEditing['id'] : '') . $eventzListParamsMore, 'post', 'class="form-horizontal" enctype="multipart/form-data"'); ?>
 
   <div class="row font-weight-bold bg-primary py-3">
     <div class="col-md-3"><?php echo TABLE_HEADING_EVENTZ_FIELD; ?></div>
@@ -370,7 +375,7 @@ if ($action === 'new') {
     <div class="col-md-3"></div>
     <div class="col-md-9">
       <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button>
-      <a class="btn btn-secondary" href="<?php echo zen_href_link(FILENAME_EVENTZ); ?>"><?php echo IMAGE_CANCEL; ?></a>
+      <a class="btn btn-secondary" href="<?php echo zen_href_link(FILENAME_EVENTZ, $eventzListParams); ?>"><?php echo IMAGE_CANCEL; ?></a>
     </div>
   </div>
   </form>
@@ -380,15 +385,15 @@ if ($action === 'new') {
   <p><?php echo TEXT_EVENTZ_DELETE_INTRO; ?></p>
   <p><strong><?php echo zen_output_string_protected($eventzEditing['name']); ?></strong> &mdash; <?php echo zen_output_string_protected($eventzEditing['place']); ?> (<?php echo $eventzEditing['startDate']; ?> - <?php echo $eventzEditing['stopDate']; ?>)</p>
 
-  <?php echo zen_draw_form('eventzdelete', FILENAME_EVENTZ, 'action=deleteconfirm&id=' . (int)$eventzEditing['id'], 'post'); ?>
+  <?php echo zen_draw_form('eventzdelete', FILENAME_EVENTZ, 'action=deleteconfirm&id=' . (int)$eventzEditing['id'] . $eventzListParamsMore, 'post'); ?>
     <button type="submit" class="btn btn-danger"><?php echo IMAGE_DELETE; ?></button>
-    <a class="btn btn-secondary" href="<?php echo zen_href_link(FILENAME_EVENTZ); ?>"><?php echo IMAGE_CANCEL; ?></a>
+    <a class="btn btn-secondary" href="<?php echo zen_href_link(FILENAME_EVENTZ, $eventzListParams); ?>"><?php echo IMAGE_CANCEL; ?></a>
   </form>
 
 <?php } else { ?>
 
   <p>
-    <a class="btn btn-primary" href="<?php echo zen_href_link(FILENAME_EVENTZ, 'action=new'); ?>"><?php echo IMAGE_EVENTZ_NEW_EVENT; ?></a>
+    <a class="btn btn-primary" href="<?php echo zen_href_link(FILENAME_EVENTZ, 'action=new' . $eventzListParamsMore); ?>"><?php echo IMAGE_EVENTZ_NEW_EVENT; ?></a>
 <?php
     // Add-on point: more buttons beside Add Event (e.g. Import), as HTML by reference.
     $eventzListTopHtml = '';
@@ -398,6 +403,7 @@ if ($action === 'new') {
   </p>
 
   <?php echo zen_draw_form('eventzSort', FILENAME_EVENTZ, '', 'get'); ?>
+    <?php if ($eventzShowAll) { echo zen_draw_hidden_field('showAll', '1'); } ?>
     <label for="eventzSort"><?php echo TEXT_EVENTZ_SORT_BY; ?></label>
     <select name="sort" id="eventzSort" class="form-control" onchange="this.form.submit()">
     <?php foreach ($eventzSortOptions as $eventzSortKey => $eventzSortOption) { ?>
@@ -455,9 +461,9 @@ if ($action === 'new') {
         <td><?php echo ((int)$eventzListResult->fields['active'] === 1) ? TEXT_EVENTZ_STATUS_ACTIVE : TEXT_EVENTZ_STATUS_INACTIVE; ?></td>
         <?php } ?>
         <td>
-          <a href="<?php echo zen_href_link(FILENAME_EVENTZ, 'action=edit&id=' . (int)$eventzListResult->fields['id']); ?>"><?php echo IMAGE_EDIT; ?></a>
+          <a href="<?php echo zen_href_link(FILENAME_EVENTZ, 'action=edit&id=' . (int)$eventzListResult->fields['id'] . $eventzListParamsMore); ?>"><?php echo IMAGE_EDIT; ?></a>
           &nbsp;|&nbsp;
-          <a href="<?php echo zen_href_link(FILENAME_EVENTZ, 'action=delete&id=' . (int)$eventzListResult->fields['id']); ?>"><?php echo IMAGE_DELETE; ?></a>
+          <a href="<?php echo zen_href_link(FILENAME_EVENTZ, 'action=delete&id=' . (int)$eventzListResult->fields['id'] . $eventzListParamsMore); ?>"><?php echo IMAGE_DELETE; ?></a>
 <?php
           // Add-on point: more actions for this event (e.g. Duplicate), as HTML by reference.
           $eventzRowActions = '';
