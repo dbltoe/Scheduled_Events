@@ -1,6 +1,6 @@
-Unreleased
+v2.2.1
 
-In Admin > Extras > Scheduled Events, the list now keeps your Sort By choice and Show All after you save, delete or cancel. It used to go back to Start Date (Newest First) and Show Active Only every time.
+2026-12-09. In Admin > Extras > Scheduled Events, the list now keeps your Sort By choice and Show All after you save, delete or cancel. It used to go back to Start Date (Newest First) and Show Active Only every time.
 
 Nothing changes on the storefront or in the settings.
 
