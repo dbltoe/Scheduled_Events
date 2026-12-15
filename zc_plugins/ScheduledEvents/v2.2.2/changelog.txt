@@ -1,3 +1,14 @@
+v2.2.2
+
+2026-12-15. Two fixes for the Events sidebox on Zen Cart 1.5.8, 2.0 and 2.1. Zen Cart 2.2.0 and later were not affected.
+
+Disabling the plugin in Plugin Manager while the Events sidebox was switched on and placed in a column stopped every storefront page with a "Class EventzService not found" error. Those Zen Cart versions keep loading a placed sidebox while its plugin is disabled. The box now draws nothing while the plugin is disabled, and comes back when you click Enable.
+
+After an upgrade, once the old version folder was deleted, the placed Events sidebox disappeared and every storefront page logged two "Failed to open stream" warnings. Those Zen Cart versions leave the box's placement pointing at the old version folder. Upgrade now moves the placement to the new folder, so the box stays where you put it. If an earlier upgrade already lost your box, upgrading to v2.2.2 brings it back.
+
+Nothing changes in the settings, the events page or the admin.
+
+
 v2.2.1
 
 2026-12-09. In Admin > Extras > Scheduled Events, the list now keeps your Sort By choice and Show All after you save, delete or cancel. It used to go back to Start Date (Newest First) and Show Active Only every time.

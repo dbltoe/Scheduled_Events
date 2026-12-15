@@ -11,6 +11,16 @@ use Zencart\Plugins\Catalog\ScheduledEvents\EventzService;
 
 global $current_page_base;
 
+// Zen Cart 1.5.8, 2.0 and 2.1 include a placed plugin sidebox from the folder
+// in its layout row without asking whether the plugin is enabled (2.2.0 and
+// later skip it). A disabled plugin has no class autoloading, so calling
+// EventzService below was a fatal error on every storefront page. While the
+// plugin is disabled, or its class can't be loaded, the box draws nothing.
+if ((isset($GLOBALS['installedPlugins']) && is_array($GLOBALS['installedPlugins']) && !isset($GLOBALS['installedPlugins']['ScheduledEvents']))
+    || !class_exists(EventzService::class)) {
+    return;
+}
+
 $eventzAdditionalSideboxEnabled = defined('SCHEDULED_EVENTS_ADDITIONAL_SIDEBOX') && SCHEDULED_EVENTS_ADDITIONAL_SIDEBOX === 'True';
 $eventzStatusEnabled = !defined('SCHEDULED_EVENTS_STATUS') || SCHEDULED_EVENTS_STATUS !== 'False';
 

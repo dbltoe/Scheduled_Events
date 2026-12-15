@@ -56,9 +56,40 @@ class ScriptedInstaller extends ScriptedInstallBase
         $this->removeEmptyDuplicateConfigurationGroups();
         $this->removeRetiredConfigurationKeys();
         $this->installAdminPage();
+        $this->upgradeLayoutBoxVersion();
         $this->seRefreshPluginDescription();
 
         return !$this->errorContainer->hasErrors();
+    }
+
+    /**
+     * Point the Events sidebox's placement at this version's folder.
+     *
+     * A plugin sidebox's layout_boxes row records the folder it was found in
+     * ("ScheduledEvents/v2.2.0"). Zen Cart 2.2.0 and later move that to the
+     * new version on Upgrade; 1.5.8, 2.0 and 2.1 don't, so once the old
+     * version folder was deleted the placed box disappeared and every
+     * storefront page logged a failed include from core's column module.
+     * Doing it here covers those versions and repeats core's own step
+     * harmlessly on the others. It also repairs a row an earlier upgrade
+     * left pointing at a deleted folder.
+     */
+    protected function upgradeLayoutBoxVersion(): void
+    {
+        global $sniffer;
+
+        if (!defined('TABLE_LAYOUT_BOXES') || $sniffer->field_exists(TABLE_LAYOUT_BOXES, 'plugin_details') !== true) {
+            return;
+        }
+
+        // This file is <version>/Installer/ScriptedInstaller.php.
+        $version = basename(dirname(__DIR__));
+
+        $this->executeInstallerSql(
+            "UPDATE " . TABLE_LAYOUT_BOXES . "
+                SET plugin_details = '" . $this->dbConn->prepare_input(self::PLUGIN_KEY . '/' . $version) . "'
+              WHERE plugin_details LIKE '" . $this->dbConn->prepare_input(self::PLUGIN_KEY) . "/%'"
+        );
     }
 
     /**
