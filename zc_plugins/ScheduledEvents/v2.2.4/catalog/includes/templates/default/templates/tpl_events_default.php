@@ -47,10 +47,10 @@ $eventzNotify = static function ($eventId, array $params) use ($zco_notifier) {
       <strong><?php echo SCHEDULED_EVENTS_PLACE_LABEL; ?></strong> <?php echo EventzService::text($eventzEvent['place']); ?>
     </div>
     <div class="eventzField eventzStartDate">
-      <strong><?php echo SCHEDULED_EVENTS_START_DATE_LABEL; ?></strong> <?php echo zen_date_long($eventzEvent['startDate']); ?>
+      <strong><?php echo SCHEDULED_EVENTS_START_DATE_LABEL; ?></strong> <?php echo preg_replace('/(?<!\d)0(\d)(?!\d)/','$1', (string)zen_date_long($eventzEvent['startDate'])); ?>
     </div>
     <div class="eventzField eventzStopDate">
-      <strong><?php echo SCHEDULED_EVENTS_STOP_DATE_LABEL; ?></strong> <?php echo zen_date_long($eventzEvent['stopDate']); ?>
+      <strong><?php echo SCHEDULED_EVENTS_STOP_DATE_LABEL; ?></strong> <?php echo preg_replace('/(?<!\d)0(\d)(?!\d)/','$1', (string)zen_date_long($eventzEvent['stopDate'])); ?>
     </div>
 <?php if (!empty($eventzEvent['comments'])) { ?>
     <div class="eventzField eventzComments">
