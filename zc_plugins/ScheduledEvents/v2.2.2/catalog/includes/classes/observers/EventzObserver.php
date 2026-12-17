@@ -19,11 +19,21 @@ class EventzObserver extends base
 {
     public function __construct()
     {
-        $this->attach($this, ['NOTIFY_INFORMATION_SIDEBOX_ADDITIONS']);
+        $this->attach($this, ['NOTIFY_INFORMATION_SIDEBOX_ADDITIONS', 'NOTIFY_HTML_HEAD_END']);
     }
 
     protected function update(&$class, $eventID, $p1, &$p2, &$p3 = null, &$p4 = null, &$p5 = null)
     {
+        if ($eventID === 'NOTIFY_HTML_HEAD_END') {
+            // The store's chosen colors go in the page head, not as a <style>
+            // element in the body, which is invalid HTML. Nothing is written when every
+            // color is Use Site Colors.
+            if (!(defined('SCHEDULED_EVENTS_STATUS') && SCHEDULED_EVENTS_STATUS === 'False')
+                && class_exists('Zencart\\Plugins\\Catalog\\ScheduledEvents\\EventzService')) {
+                echo \Zencart\Plugins\Catalog\ScheduledEvents\EventzService::headColorCss() . "\n";
+            }
+            return;
+        }
         if ($eventID !== 'NOTIFY_INFORMATION_SIDEBOX_ADDITIONS') {
             return;
         }

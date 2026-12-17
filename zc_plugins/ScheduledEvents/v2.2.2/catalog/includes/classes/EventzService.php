@@ -147,6 +147,24 @@ class EventzService
     /** @var bool the stylesheet and color rules were already written on this page */
     private static $stylesDone = false;
 
+    /** @var bool the color rules were already written in the page head */
+    private static $colorDone = false;
+
+    /**
+     * The store's chosen colors as a <style> element for the page head, written once
+     * by EventzObserver at NOTIFY_HTML_HEAD_END: a <style> element in the body
+     * is invalid HTML. styles() then leaves them out; on a template whose head has no
+     * such notifier, styles() still writes them where it is called, as before.
+     */
+    public static function headColorCss(): string
+    {
+        if (self::$colorDone || self::$stylesDone) {
+            return '';
+        }
+        self::$colorDone = true;
+        return self::colorCss();
+    }
+
     /**
      * The plugin's stylesheet link (stamped with the file's time, so browsers fetch it
      * again whenever it changes) and the store's chosen colors, once per page. Every
@@ -162,7 +180,7 @@ class EventzService
         $file = dirname(__DIR__) . '/templates/default/css/eventz.css';
         $stamp = is_file($file) ? '?v=' . filemtime($file) : '';
         return '<link rel="stylesheet" href="' . zen_output_string_protected(self::assetUrl('includes/templates/default/css/eventz.css') . $stamp) . '">'
-            . self::colorCss();
+            . (self::$colorDone ? '' : self::colorCss());
     }
 
     /**
