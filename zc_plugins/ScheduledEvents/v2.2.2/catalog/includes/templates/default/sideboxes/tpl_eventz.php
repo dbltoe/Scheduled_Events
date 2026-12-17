@@ -31,8 +31,8 @@ global $eventzSideboxEvents, $title_link, $zco_notifier;
     <div class="eventzCarouselItem carousel-item<?php echo ($eventzIndex === 0) ? ' active' : ''; ?>">
       <a class="eventzCarouselLink" href="<?php echo $title_link . '#eventz-event-' . (int)$eventzEvent['id']; ?>">
         <div class="eventzCarouselName"><?php echo EventzService::text(EventzService::preventTightHyphenWrap((string)$eventzEvent['name'])); ?></div>
-        <div class="eventzCarouselStartDate"><?php echo zen_date_long($eventzEvent['startDate']); ?></div>
-        <div class="eventzCarouselStopDate"><?php echo zen_date_long($eventzEvent['stopDate']); ?></div>
+        <div class="eventzCarouselStartDate"><?php echo preg_replace('/(?<!\d)0(\d)(?!\d)/','$1', (string)zen_date_long($eventzEvent['startDate'])); ?></div>
+        <div class="eventzCarouselStopDate"><?php echo preg_replace('/(?<!\d)0(\d)(?!\d)/','$1', (string)zen_date_long($eventzEvent['stopDate'])); ?></div>
 <?php
         // Add-on point: more content for this event inside its link (e.g. a
         // flyer thumbnail), as HTML by reference; the add-on escapes it.
