@@ -84,12 +84,12 @@ $seLinks =
  * Scheduled Events plugin manifest
  */
 return [
-    'pluginVersion' => 'v2.2.2',
+    'pluginVersion' => 'v2.2.3',
     'pluginName' => 'Scheduled Events',
     'pluginDescription' => 'Displays upcoming scheduled events (shows, fairs, expos, etc.) on their own storefront page, with a link in the Information sidebox (Zen Cart 2.0.0 and later) and an optional Events sidebox placed via the Layout Boxes Controller (a slider on Bootstrap templates, a list on others). Events are managed from a dedicated admin screen. Replaces the older, non-encapsulated version of this plugin; requires Zen Cart 1.5.8 or later and PHP 7.4 or later.' . $seLinks,
     'pluginAuthor' => 'myZenCartZone.com (dbltoe)',
     'pluginId' => 860,
-    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.0.1', 'v2.1.0', 'v2.2.0', 'v2.2.1', 'v2.2.2', 'v2.2.3', 'v2.3.0', 'v3.0.0'],
+    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.0.1', 'v2.0.2', 'v2.1.0', 'v2.1.1', 'v2.2.0', 'v2.2.1', 'v2.2.2', 'v2.2.3', 'v2.3.0', 'v3.0.0'],
     'changelog' => 'changelog.txt',
     'github_repo' => $seGithubUrl,
     'pluginGroups' => [],

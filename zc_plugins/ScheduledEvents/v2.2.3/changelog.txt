@@ -1,3 +1,10 @@
+v2.2.3
+
+2026-12-20. Tested on Zen Cart 2.0.2, 2.1.1 and 2.2.3, which are now in the manifest's list of supported versions. No other changes.
+
+Upgrading: put the v2.2.3 folder beside the old one and click Upgrade in Admin > Modules > Plugin Manager. Your events and settings are kept.
+
+
 v2.2.2
 
 2026-12-15. Two fixes for the Events sidebox on Zen Cart 1.5.8, 2.0 and 2.1. Zen Cart 2.2.0 and later were not affected.
