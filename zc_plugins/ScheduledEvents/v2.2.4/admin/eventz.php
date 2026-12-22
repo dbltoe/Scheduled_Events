@@ -101,7 +101,14 @@ $eventzSortOptions = [
     'place_asc' => ['column' => 'place', 'direction' => 'ASC', 'label' => 'Place (A-Z)'],
     'place_desc' => ['column' => 'place', 'direction' => 'DESC', 'label' => 'Place (Z-A)'],
 ];
-$eventzSelectedSort = isset($_GET['sort']) && isset($eventzSortOptions[$_GET['sort']]) ? $_GET['sort'] : 'startDate_desc';
+// The chosen sort is taken from this list's own keys, never from the request
+// value itself, so nothing typed into the address can reach the query.
+$eventzSelectedSort = 'startDate_desc';
+foreach (array_keys($eventzSortOptions) as $eventzSortChoice) {
+    if (isset($_GET['sort']) && $_GET['sort'] === $eventzSortChoice) {
+        $eventzSelectedSort = $eventzSortChoice;
+    }
+}
 $eventzShowAll = isset($_GET['showAll']) && $_GET['showAll'] === '1';
 
 // The list's Sort By and Show All choices ride along on every link, form and
