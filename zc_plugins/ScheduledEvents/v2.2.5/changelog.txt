@@ -1,3 +1,14 @@
+v2.2.5
+
+2026-12-22. Two storefront changes.
+
+When you set Link Color, Link Hover Color or Label Color, the color rules are now written in the page head. They were written as a <style> element where the events page or the Events sidebox is drawn, which is invalid HTML and is flagged by the W3C validator. A template whose page head has no NOTIFY_HTML_HEAD_END notifier still gets them where it did before. Nothing changes when every color is Use Site Colors.
+
+Start and stop dates on the events page and in the Events sidebox show the day without a leading zero: "Saturday 5 December, 2026" instead of "Saturday 05 December, 2026". If your store's long date format uses a numeric month, its leading zero goes too.
+
+Upgrading: put the v2.2.5 folder beside the old one and click Upgrade in Admin > Modules > Plugin Manager. Your events and settings are kept.
+
+
 v2.2.4
 
 2026-12-22. In Admin > Extras > Scheduled Events, the list's Sort By choice is now matched against the plugin's own list of sorts, and the matching entry from that list is what the page uses. Before, the request value was checked against the list and then used. The same eight sorts work the same way, and anything else still falls back to newest first. The Plugins Library's scan read the old line as request data reaching the database query and listed it. No other changes.
